@@ -1,21 +1,26 @@
 # PUREMADE
 
-PUREMADE is a mobile app prototype for managing campus public relations design requests and the design team's internal work.
+PUREMADE adalah aplikasi mobile untuk mengelola permintaan desain publikasi kampus dan pekerjaan internal tim desain.
 
-## Application
+## Teknologi
 
-The Expo and React Native application is in the `mobile/` directory. It uses TypeScript, Expo Router, and NativeWind.
+- Expo dan React Native
+- TypeScript
+- Expo Router
+- NativeWind
+- Supabase
 
-To run it locally:
+## Menjalankan aplikasi
+
+Jalankan perintah dari direktori utama proyek ini:
 
 ```powershell
-cd mobile
 npm install
 npx expo start
 ```
 
 ## Supabase
 
-The Supabase configuration, migrations, and Edge Functions are in `mobile/supabase/`. Set the Supabase GitHub integration's working directory to `mobile` so it can find that folder.
+Konfigurasi Supabase berada di `supabase/`, sejajar dengan `package.json`. Gunakan direktori utama repo ini sebagai working directory pada integrasi GitHub Supabase.
 
-For local app configuration, copy `mobile/.env.example` to `mobile/.env` and fill in the project URL and publishable key. Do not commit `.env` or any Supabase secret key.
+Salin `.env.example` menjadi `.env`, lalu isi `EXPO_PUBLIC_SUPABASE_URL` dan `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` untuk konfigurasi lokal aplikasi. Jangan commit `.env` atau kunci Supabase rahasia seperti `service_role`.
