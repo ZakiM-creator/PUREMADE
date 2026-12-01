@@ -1,8 +1,9 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { withSupabase } from "npm:@supabase/server";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-supabase-api-version",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -13,15 +14,9 @@ function json(body: unknown, status = 200) {
   });
 }
 
-Deno.serve(async (request) => {
-  if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
-
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const publishableKey = Deno.env.get("SUPABASE_ANON_KEY");
-  if (!supabaseUrl || !serviceRoleKey || !publishableKey) {
-    return json({ error: "Authentication service is not configured." }, 500);
+const login = withSupabase({ auth: "publishable" }, async (request, ctx) => {
+  if (request.method !== "POST") {
+    return json({ error: "Method not allowed." }, 405);
   }
 
   let body: { username?: unknown; password?: unknown };
@@ -31,36 +26,62 @@ Deno.serve(async (request) => {
     return json({ error: "Invalid request." }, 400);
   }
 
-  const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
+  const username =
+    typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
+
   if (!/^[a-z0-9._-]{3,32}$/.test(username) || password.length < 1 || password.length > 128) {
     return json({ error: "Username atau password salah." }, 401);
   }
 
-  const admin = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-  const publicAuth = createClient(supabaseUrl, publishableKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-
-  const { data: profile, error: profileError } = await admin
+  const { data: profile, error: profileError } = await ctx.supabaseAdmin
     .from("profiles")
     .select("auth_user_id, display_name, role")
     .eq("username", username)
     .eq("is_active", true)
     .maybeSingle();
-  if (profileError || !profile) return json({ error: "Username atau password salah." }, 401);
 
-  const { data: userResult, error: userError } = await admin.auth.admin.getUserById(profile.auth_user_id);
+  if (profileError) {
+    return json({ error: "Layanan login sedang tidak tersedia." }, 500);
+  }
+  if (!profile) {
+    return json({ error: "Username atau password salah." }, 401);
+  }
+
+  const { data: userResult, error: userError } = await ctx.supabaseAdmin.auth.admin
+    .getUserById(profile.auth_user_id);
   const email = userResult.user?.email;
-  if (userError || !email) return json({ error: "Username atau password salah." }, 401);
+  if (userError || !email) {
+    return json({ error: "Username atau password salah." }, 401);
+  }
 
-  const { data: authResult, error: authError } = await publicAuth.auth.signInWithPassword({ email, password });
-  if (authError || !authResult.session) return json({ error: "Username atau password salah." }, 401);
+  const { data: authResult, error: authError } = await ctx.supabase.auth
+    .signInWithPassword({ email, password });
+  if (authError || !authResult.session) {
+    return json({ error: "Username atau password salah." }, 401);
+  }
 
   return json({
     session: authResult.session,
     profile: { display_name: profile.display_name, role: profile.role },
+  });
+});
+
+Deno.serve(async (request) => {
+  if (request.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
+  // Ensure CORS headers are also present on SDK-generated authentication errors.
+  const response = await login(request);
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(corsHeaders)) {
+    headers.set(name, value);
+  }
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
   });
 });

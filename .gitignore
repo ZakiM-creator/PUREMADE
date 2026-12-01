@@ -45,3 +45,6 @@ yarn-error.*
 
 # Local agent configuration
 .claude/
+
+# Local Supabase CLI files
+/supabase/.temp/

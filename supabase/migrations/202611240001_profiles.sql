@@ -13,15 +13,16 @@ returns text
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
-  select role
-  from public.profiles
-  where auth_user_id = auth.uid() and is_active = true
+  select p.role
+  from public.profiles as p
+  where p.auth_user_id = (select auth.uid())
+    and p.is_active = true
   limit 1;
 $$;
 
-revoke all on function public.current_team_role() from public;
+revoke all on function public.current_team_role() from PUBLIC, anon;
 grant execute on function public.current_team_role() to authenticated;
 
 alter table public.profiles enable row level security;
