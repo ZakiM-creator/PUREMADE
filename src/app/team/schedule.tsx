@@ -1,7 +1,5 @@
-import { router } from "expo-router";
 import { Text, View } from "react-native";
 
-import { AppButton } from "@/components/AppButton";
 import { TeamPage } from "@/components/TeamPage";
 
 function ScheduleCard({ title, body }: { title: string; body: string }) {
@@ -15,7 +13,7 @@ function ScheduleCard({ title, body }: { title: string; body: string }) {
 
 export default function ScheduleScreen() {
   return (
-    <TeamPage title="Jadwal tim" active="Jadwal">
+    <TeamPage title="Jadwal tim" active="Jadwal" requiredRole="admin">
       <View className="gap-4">
         <Text className="text-sm text-muted">Minggu aktif · Jadwal piket dan kuliah</Text>
         <ScheduleCard title="Jadwal piket" body="Jadwal piket tim akan tampil setelah admin menyusunnya." />
@@ -24,9 +22,6 @@ export default function ScheduleScreen() {
         <Text className="text-sm leading-6 text-muted">
           Jadwal kuliah yang belum lengkap tidak dianggap sebagai waktu bebas.
         </Text>
-        <AppButton onPress={() => router.push("/team/class-schedule")}>
-          Isi atau ubah jadwal kuliah
-        </AppButton>
       </View>
     </TeamPage>
   );

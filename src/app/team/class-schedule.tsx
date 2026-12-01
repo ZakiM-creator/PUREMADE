@@ -11,6 +11,14 @@ const weekdays = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"
 type ChoiceField = "semester" | "day" | null;
 
 export default function ClassScheduleScreen() {
+  return (
+    <TeamPage title="Jadwal kuliah saya" active="Jadwal" requiredRole="member">
+      <ClassScheduleForm />
+    </TeamPage>
+  );
+}
+
+function ClassScheduleForm() {
   const [semester, setSemester] = useState("");
   const [course, setCourse] = useState("");
   const [day, setDay] = useState("");
@@ -35,19 +43,17 @@ export default function ClassScheduleScreen() {
 
   return (
     <>
-      <TeamPage title="Jadwal kuliah saya" active="Jadwal">
-        <View className="gap-5">
-          <ChoiceFieldControl label="Semester" value={semester ? `Semester ${semester}` : "Pilih semester"} onPress={() => setChoiceField("semester")} />
-          <Field label="Mata kuliah" value={course} onChangeText={setCourse} placeholder="Masukkan nama mata kuliah" />
-          <ChoiceFieldControl label="Hari" value={day || "Pilih hari"} onPress={() => setChoiceField("day")} />
-          <Field label="Jam mulai" value={start} onChangeText={setStart} placeholder="Contoh: 09.00" keyboardType="decimal-pad" maxLength={5} helper="Masukkan jam secara manual dengan format JJ.MM." />
-          <Field label="Jam selesai" value={end} onChangeText={setEnd} placeholder="Contoh: 10.40" keyboardType="decimal-pad" maxLength={5} helper="Masukkan jam secara manual dengan format JJ.MM." />
-          <View className="rounded-xl bg-soft p-4">
-            <Text className="text-sm leading-6 text-muted">Isi hari dan jam agar admin dapat memeriksa bentrok dengan jadwal piket.</Text>
-          </View>
-          <AppButton onPress={saveSchedule}>Simpan jadwal</AppButton>
+      <View className="gap-5">
+        <ChoiceFieldControl label="Semester" value={semester ? `Semester ${semester}` : "Pilih semester"} onPress={() => setChoiceField("semester")} />
+        <Field label="Mata kuliah" value={course} onChangeText={setCourse} placeholder="Masukkan nama mata kuliah" />
+        <ChoiceFieldControl label="Hari" value={day || "Pilih hari"} onPress={() => setChoiceField("day")} />
+        <Field label="Jam mulai" value={start} onChangeText={setStart} placeholder="Contoh: 09.00" keyboardType="decimal-pad" maxLength={5} helper="Masukkan jam secara manual dengan format JJ.MM." />
+        <Field label="Jam selesai" value={end} onChangeText={setEnd} placeholder="Contoh: 10.40" keyboardType="decimal-pad" maxLength={5} helper="Masukkan jam secara manual dengan format JJ.MM." />
+        <View className="rounded-xl bg-soft p-4">
+          <Text className="text-sm leading-6 text-muted">Isi hari dan jam agar admin dapat memeriksa bentrok dengan jadwal piket.</Text>
         </View>
-      </TeamPage>
+        <AppButton onPress={saveSchedule}>Simpan jadwal</AppButton>
+      </View>
 
       <Modal animationType="fade" transparent visible={choiceField !== null} onRequestClose={() => setChoiceField(null)}>
         <View className="flex-1 justify-center bg-black/40 px-6">
