@@ -1,2 +1,11 @@
 [functions.sign-in-with-username]
 verify_jwt = false
+
+[functions.submit-design-request]
+verify_jwt = false
+
+[functions.lookup-design-request]
+verify_jwt = false
+
+[functions.team-asset-backup]
+verify_jwt = false

@@ -10,6 +10,7 @@ export default function AdminWorkspaceScreen() {
       <TeamWorkspaceCard title="Permintaan desain">
         Tinjau permintaan publikasi yang masuk dan kebutuhan pemohon.
       </TeamWorkspaceCard>
+      <AppButton variant="secondary" onPress={() => router.push("/team/requests")}>Lihat permintaan masuk</AppButton>
       <TeamWorkspaceCard title="Tugas tim">
         Tinjau hasil desain, catatan pemeriksaan, dan revisi tim.
       </TeamWorkspaceCard>

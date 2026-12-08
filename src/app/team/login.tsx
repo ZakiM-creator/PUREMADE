@@ -1,6 +1,6 @@
 import { router } from "expo-router";
-import { useState } from "react";
-import { Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Platform, Text, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
 import { Field } from "@/components/Field";
@@ -15,9 +15,29 @@ export default function TeamLoginScreen() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const credentialsEdited = useRef(false);
+
+  useEffect(() => {
+    if (!__DEV__ || Platform.OS !== "web" || !role) return;
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return;
+
+    const controller = new AbortController();
+    void fetch(`/__puremade-demo-${role}`, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((demo) => {
+        if (controller.signal.aborted || credentialsEdited.current || !demo) return;
+        setUsername(demo.username);
+        setPassword(demo.password);
+      })
+      .catch(() => {
+        // The normal login form remains available without local demo settings.
+      });
+    return () => controller.abort();
+  }, [role]);
 
   function chooseRole(nextRole: TeamRole | null) {
     setRole(nextRole);
+    credentialsEdited.current = false;
     setUsername("");
     setPassword("");
     setError("");
@@ -62,8 +82,14 @@ export default function TeamLoginScreen() {
       </View>
       {role ? (
         <>
-          <Field label="Username" value={username} onChangeText={setUsername} placeholder="Masukkan username" autoCapitalize="none" />
-          <Field label="Password" value={password} onChangeText={setPassword} placeholder="Masukkan password" secureTextEntry />
+          <Field label="Username" value={username} onChangeText={(value) => {
+            credentialsEdited.current = true;
+            setUsername(value);
+          }} placeholder="Masukkan username" autoCapitalize="none" />
+          <Field label="Password" value={password} onChangeText={(value) => {
+            credentialsEdited.current = true;
+            setPassword(value);
+          }} placeholder="Masukkan password" secureTextEntry />
           {error ? <Text accessibilityRole="alert" className="text-sm leading-6 text-red-700">{error}</Text> : null}
           <AppButton onPress={signIn} disabled={isLoading}>
             {isLoading ? "Memeriksa akun..." : "Masuk"}

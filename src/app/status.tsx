@@ -1,32 +1,45 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 
 import { AppButton } from "@/components/AppButton";
 import { Field } from "@/components/Field";
 import { Screen } from "@/components/Screen";
-import { supabaseConfigured } from "@/src/lib/supabase";
+import { lookupDesignRequest, type DesignRequestStatus } from "@/src/lib/design-request";
+import { goBackOrHome } from "@/src/lib/navigation";
 
 export default function RequestStatusScreen() {
   const [requestNumber, setRequestNumber] = useState("");
   const [accessCode, setAccessCode] = useState("");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<DesignRequestStatus | null>(null);
+
+  function clearResult() {
+    setError("");
+    setResult(null);
+  }
 
   async function lookupStatus() {
+    if (pending) return;
+    clearResult();
     if (!requestNumber.trim() || !accessCode.trim()) {
-      return Alert.alert("Data belum lengkap", "Isi nomor permintaan dan kode akses.");
+      setError("Isi nomor permintaan dan kode akses.");
+      return;
     }
-    if (!supabaseConfigured) {
-      return Alert.alert(
-        "Koneksi belum tersedia",
-        "Pemeriksaan status akan aktif setelah proyek Supabase dikonfigurasi."
-      );
+    setPending(true);
+    try {
+      setResult(await lookupDesignRequest(requestNumber.trim(), accessCode.trim()));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Status belum bisa diperiksa.");
+    } finally {
+      setPending(false);
     }
-    Alert.alert("Tahap berikutnya", "Endpoint pemeriksaan status akan disambungkan pada tahap backend.");
   }
 
   return (
     <Screen className="gap-6">
-      <Pressable onPress={() => router.back()}>
+      <Pressable onPress={goBackOrHome}>
         <Text className="text-sm text-muted">‹ Kembali · Beranda</Text>
       </Pressable>
       <View className="gap-2">
@@ -35,14 +48,33 @@ export default function RequestStatusScreen() {
           Masukkan nomor permintaan dan kode akses yang diberikan setelah pengajuan.
         </Text>
       </View>
-      <Field label="Nomor permintaan" value={requestNumber} onChangeText={setRequestNumber} placeholder="Contoh: PR-021" autoCapitalize="characters" />
-      <Field label="Kode akses" value={accessCode} onChangeText={setAccessCode} placeholder="Kode akses" secureTextEntry />
-      <AppButton onPress={lookupStatus}>Periksa status</AppButton>
-      <View className="rounded-xl bg-soft p-4">
-        <Text className="text-sm leading-6 text-muted">
-          Nomor WhatsApp dapat digunakan sebagai kontak pendukung jika diperlukan. Informasi utama dan tindak lanjut tetap melalui aplikasi.
-        </Text>
-      </View>
+      <Field label="Nomor permintaan" value={requestNumber} onChangeText={(value) => {
+        setRequestNumber(value);
+        clearResult();
+      }} placeholder="Tempel nomor permintaan" autoCapitalize="none" editable={!pending} />
+      <Field label="Kode akses" value={accessCode} onChangeText={(value) => {
+        setAccessCode(value);
+        clearResult();
+      }} placeholder="Tempel kode akses" autoCapitalize="none" secureTextEntry editable={!pending} />
+      <AppButton onPress={lookupStatus} disabled={pending}>{pending ? "Memeriksa…" : "Periksa status"}</AppButton>
+      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+      {result ? (
+        <View className="gap-2 rounded-xl border border-line bg-white p-4">
+          <Text accessibilityRole="alert" className="text-base font-bold text-ink">Status: {result.status === "ready" ? "Desain siap" : "Diterima"}</Text>
+          <Text className="text-base text-ink">{result.title}</Text>
+          <Text className="text-sm text-muted">{result.designType}</Text>
+          <Text className="text-sm text-muted">Tanggal kebutuhan: {result.neededOn.split("-").reverse().join("/")}</Text>
+          {result.finalFile ? (
+            <View className="gap-2 pt-2">
+              <Text className="text-sm text-ink">Desain final: {result.finalFile.name}</Text>
+              <Text className="text-xs text-muted">Tautan berlaku 5 menit. Periksa status kembali jika tautan kedaluwarsa.</Text>
+              <AppButton onPress={() => {
+                if (result.finalFile) void Linking.openURL(result.finalFile.url).catch(() => setError("Berkas belum bisa dibuka. Periksa status kembali."));
+              }}>Unduh desain final</AppButton>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
       <AppButton onPress={() => router.replace("/")} variant="secondary">Kembali ke beranda</AppButton>
     </Screen>
   );

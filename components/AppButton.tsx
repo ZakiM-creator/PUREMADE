@@ -3,7 +3,7 @@ import { Pressable, Text } from "react-native";
 
 type AppButtonProps = PropsWithChildren<{
   onPress: () => void;
-  variant?: "primary" | "secondary" | "plain";
+  variant?: "primary" | "secondary" | "plain" | "danger";
   disabled?: boolean;
 }>;
 
@@ -11,12 +11,14 @@ const buttonStyles = {
   primary: "border-brand bg-brand",
   secondary: "border-line bg-white",
   plain: "border-transparent bg-transparent",
+  danger: "border-red-700 bg-red-700",
 };
 
 const textStyles = {
   primary: "text-white",
   secondary: "text-ink",
   plain: "text-muted",
+  danger: "text-white",
 };
 
 export function AppButton({

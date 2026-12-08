@@ -10,6 +10,7 @@ export default function MemberWorkspaceScreen() {
       <TeamWorkspaceCard title="Tugas saya">
         Ruang untuk tugas desain, catatan pemeriksaan, dan revisi yang menjadi tanggung jawab Anda.
       </TeamWorkspaceCard>
+      <AppButton variant="secondary" onPress={() => router.push("/team/requests")}>Lihat permintaan masuk</AppButton>
       <AppButton onPress={() => router.replace(TEAM_ROLES.member.schedule)}>Isi atau ubah jadwal kuliah</AppButton>
     </TeamWorkspace>
   );

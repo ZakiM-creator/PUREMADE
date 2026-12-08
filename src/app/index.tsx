@@ -20,25 +20,30 @@ export default function HomeScreen() {
       <BrandHeader />
 
       <View className="gap-3 pt-2">
-        <Text className="text-3xl font-bold leading-10 text-ink">Selamat datang</Text>
+        <Text className="text-3xl font-bold leading-10 text-ink">
+          Selamat datang
+        </Text>
         <Text className="text-base leading-7 text-muted">
-          Kelola permintaan publikasi dan pekerjaan desain humas kampus dalam satu aplikasi.
+          Kelola permintaan publikasi dan manajemen pekerjaan designer humas
+          dalam satu aplikasi.
         </Text>
       </View>
 
       <View className="gap-3">
         <InfoCard
-          title="Untuk civitas akademika"
+          title="Role = civitas akademika"
           body="Ajukan kebutuhan desain dan pantau kabarnya dengan nomor permintaan serta kode akses. Akun tidak diperlukan."
         />
         <InfoCard
-          title="Untuk tim desain dan staf magang"
+          title="Role = tim designer dan staf humas"
           body="Kelola permintaan, aset desain, jadwal, tugas, revisi, dan arsip melalui ruang kerja internal."
         />
       </View>
 
       <View className="gap-3 pt-1">
-        <AppButton onPress={() => router.push("/request")}>Ajukan permintaan</AppButton>
+        <AppButton onPress={() => router.push("/request")}>
+          Ajukan permintaan
+        </AppButton>
         <AppButton onPress={() => router.push("/status")} variant="secondary">
           Lihat status permintaan
         </AppButton>
@@ -50,10 +55,6 @@ export default function HomeScreen() {
           <Text className="text-base font-semibold text-ink">Masuk tim</Text>
         </Pressable>
       </View>
-
-      <Text className="text-center text-xs leading-5 text-muted">
-        PUREMADE membantu menyatukan kebutuhan publikasi dan kerja tim desain.
-      </Text>
     </Screen>
   );
 }
