@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html";
 import type { ReactNode } from "react";
 
@@ -11,7 +12,7 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <ScrollViewStyleReset />
-        <style>{"body { background-color: #F6F7F9; }"}</style>
+        <style>{`body { background-color: ${colors.canvas}; }`}</style>
         {headNodes}
       </head>
       <body {...bodyAttributes}>

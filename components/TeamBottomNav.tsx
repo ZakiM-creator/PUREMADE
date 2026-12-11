@@ -14,20 +14,20 @@ export function TeamBottomNav({ active, role }: { active: TeamTab; role: TeamRol
   ] as const;
 
   return (
-    <View className="flex-row border-t border-line bg-white px-2 py-2">
+    <View className="flex-row border-t border-line bg-surface px-2 py-2">
       {tabs.map((item) => {
         const selected = active === item.label;
         return (
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            className={`min-h-11 flex-1 items-center justify-center rounded-lg px-1 ${selected ? "bg-soft" : "active:bg-canvas"}`}
+            className={`min-h-11 flex-1 items-center justify-center rounded-lg px-1 ${selected ? "bg-brand-soft" : "active:bg-canvas"}`}
             key={item.label}
             onPress={() => {
               if (!selected) router.replace(item.route);
             }}
           >
-            <Text className={`text-xs font-medium ${selected ? "text-ink" : "text-muted"}`}>
+            <Text className={`text-xs ${selected ? "font-bold text-brand" : "font-medium text-muted"}`}>
               {item.label}
             </Text>
           </Pressable>

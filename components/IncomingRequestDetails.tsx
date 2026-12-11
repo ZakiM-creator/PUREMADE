@@ -90,7 +90,7 @@ export function IncomingRequestDetails({ request, role, onDelivered }: { request
             void Linking.openURL(materialUrl).catch(() => setLinkError("Tautan materi belum bisa dibuka."));
           }}>Buka tautan materi</AppButton>
         ) : null}
-        {linkError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{linkError}</Text> : null}
+        {linkError ? <Text accessibilityRole="alert" className="text-sm text-danger">{linkError}</Text> : null}
       </View>
       <View className="gap-3 border-t border-line pt-4">
         <Text accessibilityRole="header" className="text-base font-bold text-ink">Lampiran ({request.attachments.length})</Text>
@@ -160,7 +160,7 @@ function RequestAttachment({ file }: { file: Attachment }) {
             <Image
               accessibilityLabel={`Preview ${file.name}`}
               source={{ uri: preview }}
-              className="h-44 w-full rounded-lg bg-white"
+              className="h-44 w-full rounded-lg bg-surface"
               resizeMode="contain"
               onLoad={() => setPreviewState("ready")}
               onError={() => setPreviewState("error")}
@@ -180,7 +180,7 @@ function RequestAttachment({ file }: { file: Attachment }) {
           </Pressable>
         </View>
       ) : null}
-      {downloadError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{downloadError}</Text> : null}
+      {downloadError ? <Text accessibilityRole="alert" className="text-sm text-danger">{downloadError}</Text> : null}
       <AppButton variant="secondary" disabled={downloading} onPress={download}>
         {downloading ? "Menyiapkan unduhan…" : `Unduh ${file.name}`}
       </AppButton>

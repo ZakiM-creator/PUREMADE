@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import { Redirect, router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
@@ -84,9 +85,9 @@ export default function IncomingRequestsScreen() {
         <View className="gap-2">
           <TextInput
             accessibilityLabel="Cari permintaan"
-            className="h-12 rounded-xl border border-line bg-white px-4 text-sm text-ink"
+            className="h-12 rounded-xl border border-control bg-surface px-4 text-sm text-ink"
             placeholder="Cari judul, pemohon, unit, atau jenis desain"
-            placeholderTextColor="#747982"
+            placeholderTextColor={colors.muted}
             value={search}
             maxLength={100}
             onChangeText={setSearch}
@@ -108,7 +109,7 @@ export default function IncomingRequestsScreen() {
         {pending ? <Text className="text-sm text-muted">Memuat permintaan…</Text> : null}
         {loadError ? (
           <View className="gap-2">
-            <Text accessibilityRole="alert" className="text-sm text-red-700">{loadError}</Text>
+            <Text accessibilityRole="alert" className="text-sm text-danger">{loadError}</Text>
             <AppButton variant="secondary" onPress={() => loadPage(page)}>Coba lagi</AppButton>
           </View>
         ) : null}
@@ -121,7 +122,7 @@ export default function IncomingRequestsScreen() {
               <Text className="text-sm text-muted">{query ? "Tidak ada permintaan yang cocok." : "Belum ada permintaan."}</Text>
             ) : null}
             {requests.map((request) => (
-              <View key={request.id} className="overflow-hidden rounded-2xl border border-line bg-white">
+              <View key={request.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={(expanded === request.id ? "Tutup detail " : "Lihat detail ") + request.title}

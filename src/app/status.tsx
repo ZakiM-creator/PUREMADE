@@ -57,10 +57,10 @@ export default function RequestStatusScreen() {
         clearResult();
       }} placeholder="Tempel kode akses" autoCapitalize="none" secureTextEntry editable={!pending} />
       <AppButton onPress={lookupStatus} disabled={pending}>{pending ? "Memeriksa…" : "Periksa status"}</AppButton>
-      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-sm text-danger">{error}</Text> : null}
       {result ? (
-        <View className="gap-2 rounded-xl border border-line bg-white p-4">
-          <Text accessibilityRole="alert" className="text-base font-bold text-ink">Status: {result.status === "ready" ? "Desain siap" : "Diterima"}</Text>
+        <View className={`gap-2 rounded-xl p-4 ${result.status === "ready" ? "bg-success-soft" : "bg-info-soft"}`}>
+          <Text accessibilityRole="alert" className={`text-base font-bold ${result.status === "ready" ? "text-success" : "text-info"}`}>Status: {result.status === "ready" ? "Desain siap" : "Diterima"}</Text>
           <Text className="text-base text-ink">{result.title}</Text>
           <Text className="text-sm text-muted">{result.designType}</Text>
           <Text className="text-sm text-muted">Tanggal kebutuhan: {result.neededOn.split("-").reverse().join("/")}</Text>

@@ -6,7 +6,7 @@ export function BrandHeader() {
       <Text className="text-xs font-semibold uppercase tracking-[2px] text-muted">
         Public Relations Management Design
       </Text>
-      <Text className="text-2xl font-bold tracking-tight text-ink">PUREMADE</Text>
+      <Text className="text-2xl font-bold tracking-tight text-brand">PUREMADE</Text>
     </View>
   );
 }

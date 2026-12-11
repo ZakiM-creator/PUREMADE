@@ -117,16 +117,16 @@ function AssetLibrary({ isAdmin }: { isAdmin: boolean }) {
       ) : null}
       {trash ? <Text className="text-sm text-muted">Admin dapat memulihkan aset selama 30 hari sejak dihapus.</Text> : null}
       <TextInput accessibilityLabel="Cari aset" value={query} onChangeText={setQuery}
-        className="h-12 rounded-xl border border-line bg-white px-4 text-sm text-ink" placeholder="Cari nama aset" />
+        className="h-12 rounded-xl border border-control bg-surface px-4 text-sm text-ink" placeholder="Cari nama aset" />
       <CategoryPicker value={category} onChange={setCategory} showAll />
       <View className="flex-row flex-wrap gap-2">
         {!trash ? <AppButton onPress={() => setEditing("new")} disabled={busy}>Tambah aset</AppButton> : null}
         <AppButton variant="secondary" onPress={reload} disabled={loading || busy}>Muat ulang</AppButton>
       </View>
-      {message ? <Text accessibilityRole="alert" className="text-sm text-ink">{message}</Text> : null}
+      {message ? <Text accessibilityRole="alert" className="rounded-lg bg-success-soft p-3 text-sm text-success">{message}</Text> : null}
       {loading ? <Text className="text-sm text-muted">Memuat pustaka…</Text> : null}
       {listError ? (
-        <Text accessibilityRole="alert" className="text-sm text-red-700">{listError}</Text>
+        <Text accessibilityRole="alert" className="text-sm text-danger">{listError}</Text>
       ) : null}
       {!loading && !listError && visible.length === 0 ? (
         <Text className="text-sm text-muted">{assets.length ? "Tidak ada aset yang cocok." : trash ? "Tempat sampah kosong." : "Belum ada aset."}</Text>
@@ -135,7 +135,7 @@ function AssetLibrary({ isAdmin }: { isAdmin: boolean }) {
         <Text className="text-sm font-semibold text-muted">{visible.length} aset</Text>
       ) : null}
       {!loading && !listError && visible.map((asset) => (
-        <View key={asset.id} className="overflow-hidden rounded-2xl border border-line bg-white">
+        <View key={asset.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: expanded === asset.id }}
             accessibilityLabel={(expanded === asset.id ? "Tutup detail " : "Lihat detail ") + asset.name}
             className="gap-2 p-4 active:bg-soft" disabled={busy} onPress={() => {
@@ -190,7 +190,7 @@ function AssetLibrary({ isAdmin }: { isAdmin: boolean }) {
                   {confirmation.action === "delete" ? "Pindahkan aset ke tempat sampah?" :
                     confirmation.action === "restore" ? "Pulihkan aset ini?" : `Pulihkan versi ${confirmation.version} sebagai versi baru?`}
                 </Text>
-                {actionError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{actionError}</Text> : null}
+                {actionError ? <Text accessibilityRole="alert" className="text-sm text-danger">{actionError}</Text> : null}
                 <View className="flex-row flex-wrap gap-2">
                   <AppButton variant="secondary" disabled={busy} onPress={() => setConfirmation(null)}>Batal</AppButton>
                   <AppButton variant={confirmation.action === "delete" ? "danger" : "primary"} disabled={busy} onPress={confirmChange}>
@@ -213,9 +213,9 @@ function CategoryPicker({ value, onChange, showAll }: {
     <View className="flex-row flex-wrap gap-2">
       {(showAll ? ["", ...assetCategories] as const : assetCategories).map((entry) => (
           <Pressable key={entry} accessibilityRole="button" accessibilityState={{ selected: value === entry }}
-            className={`min-h-11 justify-center rounded-full border px-3 ${value === entry ? "border-brand bg-brand" : "border-line bg-white"}`}
+            className={`min-h-11 justify-center rounded-full border px-3 ${value === entry ? "border-brand bg-brand" : "border-line bg-surface"}`}
             onPress={() => onChange(entry)}>
-            <Text className={`text-xs ${value === entry ? "text-white" : "text-ink"}`}>{entry || "Semua aset"}</Text>
+            <Text className={`text-xs ${value === entry ? "text-on-solid" : "text-ink"}`}>{entry || "Semua aset"}</Text>
           </Pressable>
       ))}
     </View>
@@ -286,7 +286,7 @@ function AssetEditor({ asset, onClose, onSaved }: { asset: TeamAsset | null; onC
   }
 
   return (
-    <View className="gap-4 rounded-xl border border-line bg-white p-4">
+    <View className="gap-4 rounded-xl border border-line bg-surface p-4">
       <Text accessibilityRole="header" className="text-lg font-bold text-ink">{asset ? "Ubah aset" : "Tambah aset"}</Text>
       <Field label="Nama aset" value={name} onChangeText={setName} maxLength={200} editable={!busy} />
       <Text className="text-sm font-medium text-ink">Kategori</Text>
@@ -297,7 +297,7 @@ function AssetEditor({ asset, onClose, onSaved }: { asset: TeamAsset | null; onC
       <AppButton variant="secondary" onPress={chooseFile} disabled={busy}>{fileName ? "Ganti berkas" : "Pilih berkas (opsional)"}</AppButton>
       {fileName ? <AppButton variant="plain" disabled={busy} onPress={() => { setFile(null); setRemoveFile(true); }}>Lepas berkas</AppButton> : null}
       <Text className="text-xs text-muted">JPG, PNG, atau PDF. Maksimal 10 MB.</Text>
-      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-sm text-danger">{error}</Text> : null}
       <AppButton onPress={save} disabled={busy}>{busy ? "Memproses…" : "Simpan aset"}</AppButton>
       <AppButton variant="secondary" onPress={onClose} disabled={busy}>Batal</AppButton>
     </View>
@@ -321,7 +321,7 @@ function AssetSourceLink({ terms }: { terms: string }) {
         setError(false);
         void Linking.openURL(href).catch(() => setError(true));
       }}>Buka tautan sumber</AppButton>
-      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">Tautan belum bisa dibuka.</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-sm text-danger">Tautan belum bisa dibuka.</Text> : null}
     </View>
   );
 }
@@ -382,7 +382,7 @@ function AssetDownload({ asset }: { asset: AssetFields }) {
   return (
     <View className="gap-2">
       <AppButton variant="secondary" onPress={download} disabled={opening}>{opening ? "Menyiapkan unduhan…" : "Unduh " + asset.file_name}</AppButton>
-      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-sm text-danger">{error}</Text> : null}
     </View>
   );
 }
@@ -412,7 +412,7 @@ function AssetHistory({ asset, canRevert, busy, onRevert }: { asset: TeamAsset; 
   return (
     <View className="gap-3 border-t border-line pt-3">
       {loading ? <Text className="text-sm text-muted">Memuat riwayat…</Text> : null}
-      {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-sm text-danger">{error}</Text> : null}
       {versions.map((entry) => (
         <View key={entry.version} className="gap-2 rounded-xl bg-soft p-3">
           <Text className="text-sm font-bold text-ink">Versi {entry.version} · {actionLabels[entry.action]}</Text>

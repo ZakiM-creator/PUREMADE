@@ -18,14 +18,22 @@ export default function TeamLoginScreen() {
   const credentialsEdited = useRef(false);
 
   useEffect(() => {
-    if (!__DEV__ || Platform.OS !== "web" || !role) return;
-    if (!["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return;
+    if (!__DEV__ || !role) return;
+    if (Platform.OS !== "web" && Platform.OS !== "android") return;
+    if (Platform.OS === "web" &&
+      !["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)) return;
+
+    const path = `/__puremade-demo-${role}`;
+    // ADB reverse maps this Android loopback port to the laptop's Metro server.
+    const url = Platform.OS === "android" ? `http://127.0.0.1:8081${path}` : path;
+    const headers = Platform.OS === "android" ? { "X-Puremade-Demo-Client": "android" } : undefined;
 
     const controller = new AbortController();
-    void fetch(`/__puremade-demo-${role}`, { signal: controller.signal })
+    void fetch(url, { headers, signal: controller.signal })
       .then((response) => response.ok ? response.json() : null)
       .then((demo) => {
-        if (controller.signal.aborted || credentialsEdited.current || !demo) return;
+        if (controller.signal.aborted || credentialsEdited.current ||
+          typeof demo?.username !== "string" || typeof demo?.password !== "string") return;
         setUsername(demo.username);
         setPassword(demo.password);
       })
@@ -90,7 +98,7 @@ export default function TeamLoginScreen() {
             credentialsEdited.current = true;
             setPassword(value);
           }} placeholder="Masukkan password" secureTextEntry />
-          {error ? <Text accessibilityRole="alert" className="text-sm leading-6 text-red-700">{error}</Text> : null}
+          {error ? <Text accessibilityRole="alert" className="text-sm leading-6 text-danger">{error}</Text> : null}
           <AppButton onPress={signIn} disabled={isLoading}>
             {isLoading ? "Memeriksa akun..." : "Masuk"}
           </AppButton>

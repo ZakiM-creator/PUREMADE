@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import "react-native-reanimated";
 import "../../global.css";
 
@@ -13,7 +14,7 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: "#F6F7F9" },
+          contentStyle: { backgroundColor: colors.canvas },
           animation: "slide_from_right",
         }}
       />

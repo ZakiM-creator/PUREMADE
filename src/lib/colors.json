@@ -1,0 +1,21 @@
+{
+  "ink": "#202747",
+  "muted": "#515C78",
+  "line": "#D5DCF0",
+  "control": "#737F9F",
+  "canvas": "#F0F3FC",
+  "surface": "#FFFFFF",
+  "brand": "#4338A8",
+  "brand-soft": "#E4E7FF",
+  "on-solid": "#FFFFFF",
+  "soft": "#E9EDF8",
+  "scrim": "#182044",
+  "info": "#155687",
+  "info-soft": "#E4F3FF",
+  "success": "#146149",
+  "success-soft": "#DBF5EB",
+  "warning": "#80500F",
+  "warning-soft": "#FFF1D4",
+  "danger": "#A3263C",
+  "danger-soft": "#FDE8EC"
+}

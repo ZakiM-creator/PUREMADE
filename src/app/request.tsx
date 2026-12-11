@@ -150,12 +150,12 @@ export default function RequestScreen() {
   if (receipt) {
     return (
       <Screen className="gap-5">
-        <Text className="text-2xl font-bold text-ink">Permintaan terkirim</Text>
+        <Text className="text-2xl font-bold text-success">Permintaan terkirim</Text>
         <Text className="text-base text-ink">{title}</Text>
         <Text className="text-sm leading-5 text-muted">
           Simpan nomor permintaan dan kode akses. Tempel keduanya di Lihat status permintaan untuk memeriksa pengajuan ini.
         </Text>
-        <View className="gap-4 rounded-xl border border-line bg-white p-4">
+        <View className="gap-4 rounded-xl bg-success-soft p-4">
           {[
             { label: "Nomor permintaan", value: receipt.id },
             { label: "Kode akses", value: receipt.accessCode },
@@ -191,7 +191,7 @@ export default function RequestScreen() {
 
       {step === 1 ? (
         <View className="gap-5">
-          <View className="gap-2 rounded-xl bg-soft p-4">
+          <View className="gap-2 rounded-xl bg-info-soft p-4">
             <Text className="text-sm leading-5 text-muted">Isi kolom dengan data contoh untuk demo. Data yang sudah diisi pada kolom tersebut akan diganti.</Text>
             <AppButton variant="secondary" onPress={fillDemoData}>Isi data contoh</AppButton>
           </View>
@@ -211,14 +211,14 @@ export default function RequestScreen() {
             <Text className="text-sm font-medium text-ink">Jenis desain</Text>
             <Pressable
               accessibilityRole="button"
-              className={`min-h-12 justify-center rounded-xl border ${errors?.designType ? "border-red-700" : "border-line"} bg-white px-4 py-3`}
+              className={`min-h-12 justify-center rounded-xl border ${errors?.designType ? "border-danger" : "border-control"} bg-surface px-4 py-3`}
               onPress={() => setShowDesignTypes(true)}
             >
               <Text className={designType ? "text-base text-ink" : "text-base text-muted"}>
                 {designType || "Pilih jenis desain"}
               </Text>
             </Pressable>
-            {errors?.designType ? <Text accessibilityRole="alert" className="text-xs leading-5 text-red-700">{errors.designType}</Text> : null}
+            {errors?.designType ? <Text accessibilityRole="alert" className="text-xs leading-5 text-danger">{errors.designType}</Text> : null}
           </View>
 
           <Field error={errors?.title} label="Judul permintaan" value={title} onChangeText={setTitle} placeholder="Contoh: Juara lomba olahraga" />
@@ -230,7 +230,7 @@ export default function RequestScreen() {
               <View className="flex-1"><Field error={errors?.month} label="Bulan" value={month} onChangeText={(v) => setMonth(v.replace(/\D/g, ""))} placeholder="MM" keyboardType="number-pad" maxLength={2} /></View>
               <View className="flex-[1.4]"><Field error={errors?.year} label="Tahun" value={year} onChangeText={(v) => setYear(v.replace(/\D/g, ""))} placeholder="YYYY" keyboardType="number-pad" maxLength={4} /></View>
             </View>
-            {errors?.date ? <Text accessibilityRole="alert" className="text-xs leading-5 text-red-700">{errors.date}</Text> : null}
+            {errors?.date ? <Text accessibilityRole="alert" className="text-xs leading-5 text-danger">{errors.date}</Text> : null}
           </View>
 
           <AppButton onPress={continueToMaterials}>Lanjut: isi materi</AppButton>
@@ -238,7 +238,7 @@ export default function RequestScreen() {
         </View>
       ) : (
         <View className="gap-5">
-          <View className="rounded-2xl border border-line bg-white p-4">
+          <View className="rounded-2xl border border-line bg-surface p-4">
             <Text className="text-sm font-semibold text-ink">{title}</Text>
             <Text className="mt-1 text-sm text-muted">{designType} · {day}/{month}/{year}</Text>
           </View>
@@ -285,12 +285,12 @@ export default function RequestScreen() {
                 </Pressable>
               </View>
             ))}
-            {attachmentError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{attachmentError}</Text> : null}
+            {attachmentError ? <Text accessibilityRole="alert" className="text-sm text-danger">{attachmentError}</Text> : null}
             <AppButton variant="secondary" onPress={pickAttachments} disabled={picking || sending || attachments.length >= 5}>
               Tambah berkas
             </AppButton>
           </View>
-          {submissionError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{submissionError}</Text> : null}
+          {submissionError ? <Text accessibilityRole="alert" className="text-sm text-danger">{submissionError}</Text> : null}
           <AppButton onPress={submitRequest} disabled={sending || picking}>
             {sending ? "Mengirim permintaan…" : "Kirim permintaan"}
           </AppButton>
@@ -299,8 +299,8 @@ export default function RequestScreen() {
       )}
 
       <Modal transparent animationType="fade" visible={showDesignTypes} onRequestClose={() => setShowDesignTypes(false)}>
-        <View className="flex-1 justify-end bg-black/40">
-          <View className="max-h-[82%] rounded-t-3xl bg-white px-5 pb-8 pt-6">
+        <View className="flex-1 justify-end bg-scrim/50">
+          <View className="max-h-[82%] rounded-t-3xl bg-surface px-5 pb-8 pt-6">
             <Text className="text-xl font-bold text-ink">Pilih jenis desain</Text>
             <Text className="mb-4 mt-1 text-sm text-muted">Pilih kategori yang paling mendekati kebutuhan.</Text>
             <ScrollView

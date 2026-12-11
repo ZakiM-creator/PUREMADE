@@ -9,16 +9,16 @@ type AppButtonProps = PropsWithChildren<{
 
 const buttonStyles = {
   primary: "border-brand bg-brand",
-  secondary: "border-line bg-white",
+  secondary: "border-control bg-brand-soft",
   plain: "border-transparent bg-transparent",
-  danger: "border-red-700 bg-red-700",
+  danger: "border-danger bg-danger",
 };
 
 const textStyles = {
-  primary: "text-white",
-  secondary: "text-ink",
-  plain: "text-muted",
-  danger: "text-white",
+  primary: "text-on-solid",
+  secondary: "text-brand",
+  plain: "text-brand",
+  danger: "text-on-solid",
 };
 
 export function AppButton({

@@ -9,7 +9,7 @@ import type { TeamRole } from "@/src/lib/team-role";
 
 export function TeamWorkspaceCard({ title, children }: PropsWithChildren<{ title: string }>) {
   return (
-    <View className="gap-2 rounded-2xl border border-line bg-white p-5">
+    <View className="gap-2 rounded-2xl border border-line bg-surface p-5">
       <Text accessibilityRole="header" className="text-lg font-semibold text-ink">{title}</Text>
       <Text className="text-sm leading-6 text-muted">{children}</Text>
     </View>
@@ -53,13 +53,13 @@ export function TeamWorkspace({ title, role, children }: PropsWithChildren<{ tit
           </View>
           {children}
           <Modal transparent animationType="fade" visible={confirming} onRequestClose={closeConfirmation}>
-            <View className="flex-1 items-center justify-center bg-black/40 px-6">
-              <View accessibilityViewIsModal className="w-full max-w-sm gap-4 rounded-2xl bg-white p-5">
+            <View className="flex-1 items-center justify-center bg-scrim/50 px-6">
+              <View accessibilityViewIsModal className="w-full max-w-sm gap-4 rounded-2xl bg-surface p-5">
                 <Text accessibilityRole="header" className="text-lg font-bold text-ink">Keluar dari ruang kerja?</Text>
                 <Text className="text-sm leading-5 text-muted">
                   Kamu perlu masuk kembali untuk membuka ruang kerja.
                 </Text>
-                {logoutError ? <Text accessibilityRole="alert" className="text-sm text-red-700">{logoutError}</Text> : null}
+                {logoutError ? <Text accessibilityRole="alert" className="text-sm text-danger">{logoutError}</Text> : null}
                 <View className="flex-row gap-2">
                   <View className="flex-1">
                     <AppButton variant="secondary" onPress={closeConfirmation} disabled={signingOut}>Batal</AppButton>

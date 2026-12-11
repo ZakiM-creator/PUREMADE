@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import type { KeyboardTypeOptions } from "react-native";
 import { Text, TextInput, View } from "react-native";
 
@@ -36,19 +37,19 @@ export function Field({
       <TextInput
         accessibilityLabel={label}
         editable={editable}
-        className={`w-full rounded-xl border ${error ? "border-red-700" : "border-line"} bg-white px-4 text-base text-ink ${multiline ? "min-h-28 py-3" : "h-12"}`}
+        className={`w-full rounded-xl border ${error ? "border-danger" : "border-control"} bg-surface px-4 text-base text-ink ${multiline ? "min-h-28 py-3" : "h-12"}`}
         maxLength={maxLength}
         multiline={multiline}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#8A8E95"
+        placeholderTextColor={colors.muted}
         secureTextEntry={secureTextEntry}
         autoCapitalize={autoCapitalize}
         keyboardType={keyboardType}
         textAlignVertical={multiline ? "top" : "center"}
         value={value}
       />
-      {error ? <Text accessibilityRole="alert" className="text-xs leading-5 text-red-700">{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="text-xs leading-5 text-danger">{error}</Text> : null}
       {helper ? <Text className="text-xs leading-5 text-muted">{helper}</Text> : null}
     </View>
   );

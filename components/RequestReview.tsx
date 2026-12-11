@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import * as DocumentPicker from "expo-document-picker";
 import { File as NativeFile } from "expo-file-system";
 import { fetch as nativeFetch } from "expo/fetch";
@@ -64,6 +65,10 @@ export function RequestReview({ request, role, onChanged }: { request: IncomingR
   const status = approved ? "Sudah dikirim ke pemohon" : request.review_state === "submitted" ? "Menunggu pemeriksaan admin" :
     request.review_state === "revision" ? "Perlu revisi" : "Belum ada hasil desain";
 
+  const statusStyle = approved ? "bg-success-soft text-success" :
+    request.review_state === "revision" ? "bg-warning-soft text-warning" :
+    request.review_state === "submitted" ? "bg-info-soft text-info" : "bg-surface text-muted";
+
   return (
     <View className="gap-3 rounded-xl bg-soft p-4">
       <Text accessibilityRole="header" className="text-base font-bold text-ink">Hasil pekerjaan desain</Text>
@@ -71,11 +76,11 @@ export function RequestReview({ request, role, onChanged }: { request: IncomingR
         <Text className="text-sm leading-5 text-muted">Fitur pemeriksaan belum tersedia. Muat ulang setelah layanan diperbarui.</Text>
       ) : (
         <>
-          <Text className="text-sm font-semibold text-ink">Status: {status}</Text>
+          <Text className={`self-start rounded-lg px-3 py-2 text-sm font-semibold ${statusStyle}`}>Status: {status}</Text>
           {request.draft_file ? <Text className="text-sm text-ink">Berkas: {request.draft_file.name}</Text> : null}
           {request.final_file && !request.draft_file ? <Text className="text-sm text-ink">Berkas final: {request.final_file.name}</Text> : null}
           {request.review_state === "revision" ? (
-            <View className="gap-1 rounded-lg bg-white p-3">
+            <View className="gap-1 rounded-lg bg-warning-soft p-3">
               <Text className="text-sm font-semibold text-ink">Catatan revisi admin</Text>
               <Text className="text-sm leading-5 text-ink">{request.revision_note}</Text>
             </View>
@@ -94,13 +99,13 @@ export function RequestReview({ request, role, onChanged }: { request: IncomingR
               <Text className="text-sm font-semibold text-ink">Pemeriksaan admin</Text>
               <Text className="text-sm leading-5 text-muted">Setujui untuk mengirim berkas ini ke halaman status pemohon, atau berikan catatan revisi.</Text>
               <AppButton disabled={busy} onPress={() => act("approve")}>Setujui dan kirim ke pemohon</AppButton>
-              <TextInput accessibilityLabel="Catatan revisi" className="min-h-24 rounded-xl border border-line bg-white p-3 text-base text-ink"
-                multiline textAlignVertical="top" placeholder="Tuliskan catatan revisi untuk anggota tim" placeholderTextColor="#73777F"
+              <TextInput accessibilityLabel="Catatan revisi" className="min-h-24 rounded-xl border border-control bg-surface p-3 text-base text-ink"
+                multiline textAlignVertical="top" placeholder="Tuliskan catatan revisi untuk anggota tim" placeholderTextColor={colors.muted}
                 value={note} onChangeText={setNote} maxLength={2000} editable={!busy} />
               <AppButton variant="secondary" disabled={busy} onPress={() => act("revision")}>Minta revisi</AppButton>
             </View>
           ) : null}
-          {error ? <Text accessibilityRole="alert" className="text-sm text-red-700">{error}</Text> : null}
+          {error ? <Text accessibilityRole="alert" className="text-sm text-danger">{error}</Text> : null}
         </>
       )}
     </View>

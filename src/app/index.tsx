@@ -7,7 +7,7 @@ import { Screen } from "@/components/Screen";
 
 function InfoCard({ title, body }: { title: string; body: string }) {
   return (
-    <View className="gap-2 rounded-2xl border border-line bg-white p-5">
+    <View className="gap-2 rounded-2xl border border-line bg-surface p-5">
       <Text className="text-lg font-semibold text-ink">{title}</Text>
       <Text className="text-sm leading-6 text-muted">{body}</Text>
     </View>
@@ -19,8 +19,8 @@ export default function HomeScreen() {
     <Screen className="gap-7">
       <BrandHeader />
 
-      <View className="gap-3 pt-2">
-        <Text className="text-3xl font-bold leading-10 text-ink">
+      <View className="gap-3 rounded-2xl bg-brand-soft p-5">
+        <Text className="text-3xl font-bold leading-10 text-brand">
           Selamat datang
         </Text>
         <Text className="text-base leading-7 text-muted">
@@ -52,7 +52,7 @@ export default function HomeScreen() {
           className="min-h-12 items-center justify-center rounded-xl px-4 py-3 active:opacity-60"
           onPress={() => router.push("/team/login")}
         >
-          <Text className="text-base font-semibold text-ink">Masuk tim</Text>
+          <Text className="text-base font-semibold text-brand">Masuk tim</Text>
         </Pressable>
       </View>
     </Screen>

@@ -1,3 +1,4 @@
+import colors from "@/src/lib/colors.json";
 import { Redirect } from "expo-router";
 import type { ReactNode } from "react";
 import { ActivityIndicator, ScrollView, Text } from "react-native";
@@ -18,7 +19,7 @@ type TeamPageProps = {
 export function TeamSessionLoading() {
   return (
     <SafeAreaView className="flex-1 items-center justify-center gap-3 bg-canvas">
-      <ActivityIndicator color="#252525" />
+      <ActivityIndicator color={colors.brand} />
       <Text className="text-sm text-muted">Memeriksa akses ruang kerja...</Text>
     </SafeAreaView>
   );

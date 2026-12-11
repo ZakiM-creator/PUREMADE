@@ -9,7 +9,7 @@ export function TeamHeader({ title, backTo }: { title: string; backTo?: Href }) 
           <Text className="text-sm text-muted">‹ Kembali · Beranda ruang kerja</Text>
         </Pressable>
       ) : null}
-      <Text accessibilityRole="header" className="text-2xl font-bold text-ink" pointerEvents="none">
+      <Text accessibilityRole="header" className="text-2xl font-bold text-brand" pointerEvents="none">
         {title}
       </Text>
     </View>
